@@ -175,14 +175,14 @@ async def atc_requesting_sync(lockdown, grappa: bytes):
         "Session": 1,
         "Params": {
             "HostInfo": {
-                "SyncHostName": "ow",
-                "SyncedDataclasses": ["Data"],
-                "Version": "11.1.0.126",
+                "SyncHostName": "pc",
+                "SyncedDataclasses": [],
+                "Version": "12.6.0.100",
                 "Grappa": bytes(grappa),
-                "LibraryID": "0000000000000000",
+                "LibraryID": "5AC547BA5322B210",
             },
-            "Dataclasses": ["Media", "Book", "Keybag", "Data"],
-            "DataclassAnchors": {"Media": "0"},
+            "Dataclasses": ["Keybag"],
+            "DataclassAnchors": {},
         },
     }
     save("requesting_sync.plist", plistlib.dumps(request, fmt=plistlib.FMT_BINARY))

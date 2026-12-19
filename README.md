@@ -179,40 +179,29 @@ response type 0x64cb, payload = u32(value) + u32(84) + 84-byte Grappa
 Step-2 POST to `https://a2-s.3u.com?pc_vs=9.01.010` also returns
 `Set-Cookie: asi=0|1`; keep the `requests.Session` cookies for step 3.
 
-## Exact RequestingSync (captured live from libidm)
+## Keybag-only RequestingSync
 
-`send_requesting_sync` builds (XML captured via lldb `plist_to_xml`):
+`run.py` requests only the Keybag dataclass:
 
 ```text
 Command = "RequestingSync"
 Session = 1 (integer)
 Params = {
   HostInfo = {
-    SyncHostName       = "ow"
-    SyncedDataclasses  = ["Data"]
-    Version            = "11.1.0.126"
+    SyncHostName       = "pc"
+    SyncedDataclasses  = []
+    Version            = "12.6.0.100"
     Grappa             = <84-byte step-2 response Grappa>
-    LibraryID          = "0000000000000000"
+    LibraryID          = "5AC547BA5322B210"
   }
-  Dataclasses       = ["Media", "Book", "Keybag", "Data"]
-  DataclassAnchors  = {"Media": "0"}
+  Dataclasses       = ["Keybag"]
+  DataclassAnchors  = {}
 }
 ```
 
-Note `Dataclasses` is built by 3uTools with `plist_new_key("Media")` followed
-by normal strings; in the binary plist it is just the four strings above.
-
-The earlier `SyncFailed ErrorCode=12 RequiredVersion=10.5.0.115` was caused
-by sending `Version`/`SyncHostName`/`Grappa` directly under `Params` with
-empty dataclasses. With the exact plist above the device replies:
-
-```text
-SyncAllowed (Session 1)
-InstalledAssets (Session 1)
-ReadyForSync
-  Params.DataclassAnchors = {"Media": "0", "Book": "0"}
-  Params.DeviceInfo.Grappa = <84 bytes>
-```
+This is the known-good keybag-only configuration for triggering AirFair `rq`
+generation. The device replies with `SyncAllowed`, `ReadyForSync`, and
+`Params.DeviceInfo.Grappa`.
 
 While the ATC service remains open, AFC `/AirFair/sync` contains:
 
