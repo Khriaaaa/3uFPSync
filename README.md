@@ -7,12 +7,25 @@ re-personalized IPA onto an iOS device, instead of reversing `afsync.rq`.
 ## Files
 
 - `run.py` — runtime sync flow.
+- `requirements.txt` — Python dependencies.
 - `apps/LocalDevVPN_1.3.0.c1f2.ipa` — re-personalized test IPA (c1f2 credential,
   `Runner.app` selectors `e3cfae50`/`00000002`, `Anonymous`).
 - Reverse-engineering extracts, ATC probes, and lldb helpers are kept outside
   this repository in sibling `../3uFairPlaySyncResearch/`.
 - Local-only working data (`.venv/`, `artifacts/`) is gitignored and not
   included in the repository.
+
+## Setup
+
+Requires Python 3.10+ (tested with Python 3.13).
+
+```sh
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+```
+
+## Usage
 
 Run with an optional device UDID; if omitted, the first USB-connected device is used (pass the UDID explicitly to target a network device):
 

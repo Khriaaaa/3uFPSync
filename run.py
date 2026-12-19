@@ -21,10 +21,17 @@ import sys
 import time
 from pathlib import Path
 
-import requests
-from pymobiledevice3.lockdown import create_using_usbmux
-from pymobiledevice3.services.afc import AfcService
-from pymobiledevice3.services.installation_proxy import InstallationProxyService
+try:
+    import requests
+    from pymobiledevice3.lockdown import create_using_usbmux
+    from pymobiledevice3.services.afc import AfcService
+    from pymobiledevice3.services.installation_proxy import InstallationProxyService
+except ModuleNotFoundError as exc:
+    reqs = Path(__file__).resolve().parent / "requirements.txt"
+    raise SystemExit(
+        f"Missing dependency: {exc.name or 'required package'}\n"
+        f"Install requirements with: python3 -m pip install -r {reqs}"
+    ) from exc
 
 URL = "https://a2-s.3u.com?pc_vs=9.01.010"
 USER_AGENT = (
